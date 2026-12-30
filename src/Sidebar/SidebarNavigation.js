@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LuLayoutDashboard, LuFolderKanban, LuBookOpen } from "react-icons/lu";
+import {
+  LuLayoutDashboard,
+  LuFolderKanban,
+  LuBookOpen,
+  LuBot,
+} from "react-icons/lu";
 
 const navigationItems = [
   {
@@ -20,6 +25,11 @@ const navigationItems = [
     href: "/dashboard/case-studies",
     icon: LuBookOpen,
   },
+  {
+    label: "Chatbot",
+    href: "/dashboard/chatbot",
+    icon: LuBot,
+  },
 ];
 
 export default function SidebarNavigation() {
@@ -34,7 +44,11 @@ export default function SidebarNavigation() {
       <ul className="space-y-1.5">
         {navigationItems.map((item) => {
           const Icon = item.icon;
-          const isActive = pathname === item.href;
+
+          const isActive =
+            pathname === item.href ||
+            (item.href !== "/dashboard" &&
+              pathname.startsWith(`${item.href}/`));
 
           return (
             <li key={item.href}>
