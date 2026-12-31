@@ -5,6 +5,7 @@ import ContentDistributionChart from "@/features/dashboard/components/ContentDis
 import RecentProjects from "@/features/dashboard/components/RecentProjects";
 import RecentEnquiries from "@/features/dashboard/components/RecentEnquiries";
 import DashboardActivity from "@/features/dashboard/components/DashboardActivity";
+import RecentEnquiriesSection from "@/features/dashboard/components/RecentEnquiriesSection";
 
 export default function DashboardPage() {
   return (
@@ -26,7 +27,7 @@ export default function DashboardPage() {
 
       {/* ROW 5: ENQUIRIES + ACTIVITY */}
       <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
-        <RecentEnquiries />
+        <RecentEnquiriesSection />
         <DashboardActivity />
       </div>
     </div>
