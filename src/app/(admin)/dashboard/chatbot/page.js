@@ -7,13 +7,12 @@ import {
   LuGitBranch,
   LuCircleCheck,
   LuPlus,
-  LuSettings,
 } from "react-icons/lu";
 
 import useChatbot from "@/features/chatbot/hooks/useChatbot";
 
 export default function ChatbotDashboardPage() {
-  const { nodes, isLoading, error, fetchNodes } = useChatbot();
+  const { nodes = [], isLoading, error, fetchNodes } = useChatbot();
 
   const publishedCount = nodes.filter(
     (node) => node.status === "published",
@@ -50,7 +49,7 @@ export default function ChatbotDashboardPage() {
 
   return (
     <div className="space-y-8">
-      {/* Page heading */}
+      {/* Page Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#C66A35]">
@@ -62,7 +61,7 @@ export default function ChatbotDashboardPage() {
           </h1>
 
           <p className="mt-2 text-sm text-[#382820]/60">
-            Manage conversation nodes, responses and chatbot settings.
+            Manage conversation nodes, chatbot responses and conversation flows.
           </p>
         </div>
 
@@ -75,14 +74,14 @@ export default function ChatbotDashboardPage() {
         </Link>
       </div>
 
-      {/* Loading */}
+      {/* Loading State */}
       {isLoading && (
         <div className="rounded-2xl border border-[#382820]/10 bg-white p-8 text-center text-sm text-[#382820]/60">
           Loading chatbot data...
         </div>
       )}
 
-      {/* Error */}
+      {/* Error State */}
       {!isLoading && error && (
         <div className="flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50 p-5">
           <p className="text-sm text-red-700">{error}</p>
@@ -90,16 +89,17 @@ export default function ChatbotDashboardPage() {
           <button
             type="button"
             onClick={fetchNodes}
-            className="w-fit rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-200"
+            className="w-fit rounded-lg bg-red-100 px-4 py-2 text-sm font-medium text-red-700 transition hover:bg-red-200"
           >
             Try again
           </button>
         </div>
       )}
 
-      {/* Statistics */}
+      {/* Dashboard Content */}
       {!isLoading && !error && (
         <>
+          {/* Statistics */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {stats.map((stat) => {
               const Icon = stat.icon;
@@ -125,8 +125,9 @@ export default function ChatbotDashboardPage() {
             })}
           </div>
 
-          {/* Management sections */}
+          {/* Management Sections */}
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {/* Conversation Nodes */}
             <Link
               href="/dashboard/chatbot/nodes"
               className="group rounded-2xl border border-[#382820]/10 bg-white p-6 transition hover:border-[#C66A35]/40"
@@ -138,32 +139,33 @@ export default function ChatbotDashboardPage() {
               </h2>
 
               <p className="mt-2 text-sm leading-relaxed text-[#382820]/60">
-                Create, edit, organise and manage your predefined chatbot
-                responses.
+                View, edit, organise and manage your predefined chatbot
+                responses and conversation paths.
               </p>
 
-              <p className="mt-5 text-sm font-semibold text-[#C66A35]">
+              <p className="mt-5 text-sm font-semibold text-[#C66A35] transition group-hover:text-[#A95427]">
                 Manage nodes →
               </p>
             </Link>
 
+            {/* Create Conversation Node */}
             <Link
-              href="/dashboard/chatbot/settings"
+              href="/dashboard/chatbot/nodes/new"
               className="group rounded-2xl border border-[#382820]/10 bg-white p-6 transition hover:border-[#C66A35]/40"
             >
-              <LuSettings size={25} className="text-[#C66A35]" />
+              <LuPlus size={25} className="text-[#C66A35]" />
 
               <h2 className="mt-4 text-lg font-semibold text-[#382820]">
-                Chatbot Settings
+                Create Conversation Node
               </h2>
 
               <p className="mt-2 text-sm leading-relaxed text-[#382820]/60">
-                Configure the welcome node, activation status and fallback
-                responses.
+                Add a new chatbot response, define matching keywords and create
+                conversation paths for visitors.
               </p>
 
-              <p className="mt-5 text-sm font-semibold text-[#C66A35]">
-                Manage settings →
+              <p className="mt-5 text-sm font-semibold text-[#C66A35] transition group-hover:text-[#A95427]">
+                Create node →
               </p>
             </Link>
           </div>
