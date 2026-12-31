@@ -2,7 +2,7 @@ import Link from "next/link";
 import { FiInbox, FiArrowUpRight, FiMail } from "react-icons/fi";
 
 const statusStyles = {
-  new: "bg-[#C66A35]/10 text-[#AD572B]",
+  new: "bg-red-700 text-white shadow-sm",
   read: "bg-[#D9C8AD] text-[#8C5A42]",
   replied: "bg-green-900/10 text-green-800",
   archived: "bg-[#382820]/5 text-[#382820]/50",
